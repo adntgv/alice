@@ -1,0 +1,11 @@
+services:
+  alice-connector:
+    build: .
+    container_name: alice-connector
+    network_mode: host
+    environment:
+      - OPENCLAW_GATEWAY_WS=ws://127.0.0.1:18789/ws
+      - OPENCLAW_GATEWAY_TOKEN=d3985ffa748c62cc2f5dbda597158830c7b1d01cdc990ca7
+    restart: unless-stopped
+    labels:
+      - "coolify.managed=true"
